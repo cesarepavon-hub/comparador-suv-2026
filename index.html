@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente de Decisión SUV 2026 - México</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Scalable root text sizing controlled by JS */
+        :root {
+            --base-text-scale: 1rem;
+        }
+
+        .text-scale-xs { font-size: calc(var(--base-text-scale) * 0.75); }
+        .text-scale-sm { font-size: calc(var(--base-text-scale) * 0.875); }
+        .text-scale-base { font-size: var(--base-text-scale); }
+        .text-scale-lg { font-size: calc(var(--base-text-scale) * 1.125); }
+        .text-scale-xl { font-size: calc(var(--base-text-scale) * 1.25); }
+        .text-scale-2xl { font-size: calc(var(--base-text-scale) * 1.5); }
+        .text-scale-3xl { font-size: calc(var(--base-text-scale) * 1.875); }
+        .text-scale-4xl { font-size: calc(var(--base-text-scale) * 2.25); }
+
+        /* Custom Slider Styling for better touch/click targets */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            border: 4px solid #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3), 0 4px 6px -4px rgba(37, 99, 235, 0.3);
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:active {
+            transform: scale(1.15);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            border: 4px solid #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3), 0 4px 6px -4px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Highlight animation and state for the matching card */
+        .recommended-card {
+            border-color: #2563eb !important;
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.25) !important;
+            transform: scale(1.03);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2.5 rounded-lg text-white flex items-center justify-center">
+                    <i class="fa-solid fa-car-side text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-scale-xl text-slate-900 tracking-tight leading-tight">Asistente de Decisión SUV 2026</h1>
+                    <p class="text-scale-xs text-slate-500 font-medium">Comparativa técnica y simulación financiera objetiva para el mercado mexicano</p>
+                </div>
+            </div>
+            
+            <!-- Accessibility Control Panel for Seniors (Font scale only) -->
+            <div class="flex flex-wrap items-center gap-4 bg-slate-100 p-2 rounded-xl border border-slate-200">
+                <div class="flex items-center gap-2">
+                    <span class="text-scale-xs font-bold text-slate-600 uppercase tracking-wider"><i class="fa-solid fa-font mr-1"></i> Tamaño del texto:</span>
+                    <button onclick="changeFontSize(-0.1)" class="bg-white hover:bg-slate-200 text-slate-800 px-3 py-1 rounded-lg border border-slate-300 font-bold shadow-sm transition active:scale-95 text-scale-sm" title="Hacer letra más pequeña" aria-label="Disminuir tamaño de letra">A-</button>
+                    <button onclick="resetFontSize()" class="bg-white hover:bg-slate-200 text-slate-800 px-3 py-1 rounded-lg border border-slate-300 font-bold shadow-sm transition active:scale-95 text-scale-sm" title="Restablecer letra" aria-label="Restablecer tamaño de letra">Letra normal</button>
+                    <button onclick="changeFontSize(0.1)" class="bg-white hover:bg-slate-200 text-slate-800 px-3 py-1 rounded-lg border border-slate-300 font-bold shadow-sm transition active:scale-95 text-scale-sm" title="Hacer letra más grande" aria-label="Aumentar tamaño de letra">A+</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 w-full">
+        <section class="bg-white border border-slate-200 p-6 md:p-8 rounded-3xl shadow-sm mb-10 transition-all">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-blue-100 p-2.5 rounded-xl text-blue-800">
+                    <i class="fa-solid fa-sliders text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-scale-xl text-slate-900">Paso 1: Definan sus criterios de prioridad de uso</h3>
+                    <p class="text-scale-sm text-slate-500">Seleccionen los aspectos técnicos y de experiencia de propiedad que consideran más importantes para su día a día.</p>
+                </div>
+            </div>
+
+            <!-- Objective / General Criteria Checkboxes without leading bias -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-2">
+                <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/30 cursor-pointer transition select-none">
+                    <input type="checkbox" id="pref-status" onchange="updateAffinities()" class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <span class="font-bold text-scale-base text-slate-900 block">Acabados de Lujo y Enfoque Premium</span>
+                        <span class="text-scale-sm text-slate-500">Preferencia por materiales de ensamble superiores, aislamiento del ruido exterior y prestigio de marca.</span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/30 cursor-pointer transition select-none">
+                    <input type="checkbox" id="pref-carretera" onchange="updateAffinities()" class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <span class="font-bold text-scale-base text-slate-900 block">Capacidad de Rebase y Fuerza de Motor</span>
+                        <span class="text-scale-sm text-slate-500">Prioridad para un tren motriz con alta potencia en caballos de fuerza (hp) para desplazamientos dinámicos en carretera.</span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/30 cursor-pointer transition select-none">
+                    <input type="checkbox" id="pref-cajuela" onchange="updateAffinities()" class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <span class="font-bold text-scale-base text-slate-900 block">Volumen Máximo de Carga (Cajuela)</span>
+                        <span class="text-scale-sm text-slate-500">Necesidad de optimizar el espacio de equipaje trasero con más de 550 litros de volumen de carga útil.</span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/30 cursor-pointer transition select-none">
+                    <input type="checkbox" id="pref-gas" onchange="updateAffinities()" class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <span class="font-bold text-scale-base text-slate-900 block">Eficiencia Energética y de Combustible</span>
+                        <span class="text-scale-sm text-slate-500">Preferencia por tecnología híbrida (motor eléctrico integrado) para reducir consumo en ciudad.</span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/30 cursor-pointer transition select-none">
+                    <input type="checkbox" id="pref-mantenimiento" onchange="updateAffinities()" class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <span class="font-bold text-scale-base text-slate-900 block">Garantía Extendida y Servicios de Costo Fijo</span>
+                        <span class="text-scale-sm text-slate-500">Tranquilidad a largo plazo mediante plazos de garantía superiores a 5 años y costos fijos de mantenimiento.</span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/30 cursor-pointer transition select-none">
+                    <input type="checkbox" id="pref-seguridad" onchange="updateAffinities()" class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <span class="font-bold text-scale-base text-slate-900 block">Sistemas de Seguridad Activa (ADAS)</span>
+                        <span class="text-scale-sm text-slate-500">Asistencias que previenen accidentes por distracción, tales como frenado automático por cruce peatonal o de ciclistas.</span>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <section class="bg-white border border-slate-200 p-6 md:p-8 rounded-3xl shadow-sm mb-10 transition-colors">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+                <div class="flex items-start gap-3">
+                    <div class="bg-blue-100 p-2.5 rounded-xl text-blue-800 mt-1">
+                        <i class="fa-solid fa-coins text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-scale-xl text-slate-900">Paso 2: Simulador de Presupuesto Mensual</h3>
+                        <p class="text-scale-sm text-slate-500">Ajusten el monto de enganche inicial deslizando la barra para calcular las mensualidades exactas sobre un plazo de 36 meses.</p>
+                    </div>
+                </div>
+                
+                <!-- Explicit Quick-jump values for financial simulations -->
+                <div class="flex flex-wrap gap-2 self-start lg:self-center">
+                    <button onclick="setEnganche(252750)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-scale-sm font-semibold py-2 px-3 rounded-lg border border-slate-200 transition">30% de Enganche Comercial</button>
+                    <button onclick="setEnganche(500000)" class="bg-blue-50 hover:bg-blue-100 text-blue-700 text-scale-sm font-bold py-2 px-4 rounded-lg border border-blue-200 transition">Enganche de $500,000 MXN</button>
+                </div>
+            </div>
+
+            <!-- Custom large slider scale for touch & visual clarity -->
+            <div class="bg-slate-100 p-6 rounded-2xl border border-slate-200/50 mb-8 transition-colors">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+                    <label for="engancheSlider" class="font-bold text-scale-base text-slate-700">Monto de Enganche Inicial:</label>
+                    <span id="engancheDisplay" class="font-extrabold text-scale-3xl text-blue-600">$500,000 MXN</span>
+                </div>
+                <input type="range" id="engancheSlider" min="250000" max="800000" step="10000" value="500000" oninput="calculatePayments()" class="w-full h-3 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="flex justify-between text-scale-xs text-slate-500 font-semibold mt-2">
+                    <span>Enganche Mínimo ($250,000)</span>
+                    <span>Enganche Máximo ($800,000)</span>
+                </div>
+            </div>
+
+            <!-- Side-by-Side Financial & Technical Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- AUDI Q5 CARD -->
+                <div id="audiCard" class="border border-slate-200 rounded-3xl p-6 transition-all duration-300 bg-white flex flex-col justify-between relative overflow-hidden">
+                    <div id="audiRecommendsHeader" class="bg-blue-600 text-white text-center font-bold text-scale-xs py-1.5 px-4 absolute top-0 left-0 right-0 hidden tracking-wider uppercase">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> Opción ideal para sus prioridades
+                    </div>
+                    
+                    <div class="pt-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-scale-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-800 rounded-full">Segmento Premium</span>
+                        </div>
+                        <h4 class="font-extrabold text-scale-lg text-slate-900 mb-1">Audi Q5</h4>
+                        <p class="text-scale-xs text-slate-500 font-semibold mb-4">Dynamic TFSI Mild-Hybrid (MHEV) 2026</p>
+                        
+                        <!-- Financial Info -->
+                        <div class="border-t border-slate-100 pt-4 mb-4">
+                            <div class="flex justify-between text-scale-sm mb-1.5"><span class="text-slate-500">Precio Lista:</span> <span class="font-bold text-slate-800">$1,239,900 MXN</span></div>
+                            <div class="flex justify-between text-scale-sm mb-1.5"><span class="text-slate-500">Tasa Anual:</span> <span class="font-bold text-slate-800">14.50%</span></div>
+                            <div class="flex justify-between text-scale-sm"><span class="text-slate-500">Seguro Anual (Est.):</span> <span class="font-bold text-slate-800">~$32,000 MXN</span></div>
+                        </div>
+
+                        <!-- Technical Specs Segment -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/50 mb-4">
+                            <h5 class="text-scale-xs font-extrabold text-slate-600 uppercase tracking-wider mb-2"><i class="fa-solid fa-gears mr-1"></i> Ficha Técnica Clave</h5>
+                            <ul class="space-y-1.5 text-scale-sm text-slate-700">
+                                <li class="flex justify-between"><span>Motor:</span> <strong class="text-slate-900">2.0T I4 (Mild-Hybrid)</strong></li>
+                                <li class="flex justify-between"><span>Potencia:</span> <strong class="text-slate-900">272 caballos (hp)</strong></li>
+                                <li class="flex justify-between"><span>Tracción:</span> <strong class="text-slate-900">Integral quattro</strong></li>
+                                <li class="flex justify-between"><span>Transmisión:</span> <strong class="text-slate-900">S tronic de 7 vel.</strong></li>
+                                <li class="flex justify-between"><span>Consumo Comb.:</span> <strong class="text-slate-900">14.8 km/L (combinado)</strong></li>
+                                <li class="flex justify-between"><span>Garantía:</span> <strong class="text-slate-900">3 años o 90,000 km</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-t-2 border-dashed border-slate-100 pt-4 mt-2">
+                        <div class="text-scale-xs text-slate-500 font-semibold mb-1">Pago Mensual (36 meses):</div>
+                        <div id="audiMonthly" class="font-extrabold text-scale-2xl text-slate-950 mb-1">$26,960 MXN</div>
+                        <p class="text-scale-xs text-slate-400 leading-normal">Incluye IVA de intereses y estimación de seguros obligatorios.</p>
+                    </div>
+                </div>
+
+                <!-- HYUNDAI TUCSON CARD -->
+                <div id="tucsonCard" class="border border-slate-200 rounded-3xl p-6 transition-all duration-300 bg-white flex flex-col justify-between relative overflow-hidden">
+                    <div id="tucsonRecommendsHeader" class="bg-blue-600 text-white text-center font-bold text-scale-xs py-1.5 px-4 absolute top-0 left-0 right-0 hidden tracking-wider uppercase">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> Opción ideal para sus prioridades
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-scale-xs font-bold px-2.5 py-1 bg-green-50 text-green-800 rounded-full">Tecnología Híbrida HEV</span>
+                        </div>
+                        <h4 class="font-extrabold text-scale-lg text-slate-900 mb-1">Hyundai Tucson</h4>
+                        <p class="text-scale-xs text-slate-500 font-semibold mb-4">Limited Tech Híbrida (HEV) 2026</p>
+                        
+                        <!-- Financial Info -->
+                        <div class="border-t border-slate-100 pt-4 mb-4">
+                            <div class="flex justify-between text-scale-sm mb-1.5"><span class="text-slate-500">Precio de Promo:</span> <span class="font-bold text-slate-800">$838,900 MXN</span></div>
+                            <div class="flex justify-between text-scale-sm mb-1.5"><span class="text-slate-500">Tasa Anual:</span> <span class="font-bold text-slate-800">12.99%</span></div>
+                            <div class="flex justify-between text-scale-sm"><span class="text-slate-500">Seguro Anual (Est.):</span> <span class="font-bold text-slate-800">~$18,500 MXN</span></div>
+                        </div>
+
+                        <!-- Technical Specs Segment -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/50 mb-4">
+                            <h5 class="text-scale-xs font-extrabold text-slate-600 uppercase tracking-wider mb-2"><i class="fa-solid fa-gears mr-1"></i> Ficha Técnica Clave</h5>
+                            <ul class="space-y-1.5 text-scale-sm text-slate-700">
+                                <li class="flex justify-between"><span>Motor:</span> <strong class="text-slate-900">1.6T Híbrido Autoregenerativo</strong></li>
+                                <li class="flex justify-between"><span>Potencia:</span> <strong class="text-slate-900">226 caballos (hp)</strong></li>
+                                <li class="flex justify-between"><span>Tracción:</span> <strong class="text-slate-900">Delantera (FWD)</strong></li>
+                                <li class="flex justify-between"><span>Transmisión:</span> <strong class="text-slate-900">Automática 6 vel.</strong></li>
+                                <li class="flex justify-between"><span>Consumo Comb.:</span> <strong class="text-slate-900">20.5 km/L (combinado)</strong></li>
+                                <li class="flex justify-between"><span>Garantía:</span> <strong class="text-slate-900">5 años o 100,000 km</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-t-2 border-dashed border-slate-100 pt-4 mt-2">
+                        <div class="text-scale-xs text-slate-500 font-semibold mb-1">Pago Mensual (36 meses):</div>
+                        <div id="tucsonMonthly" class="font-extrabold text-scale-2xl text-slate-950 mb-1">$12,440 MXN</div>
+                        <p class="text-scale-xs text-slate-400 leading-normal">Incluye IVA de intereses y estimación de seguros obligatorios.</p>
+                    </div>
+                </div>
+
+                <!-- KIA SPORTAGE CARD -->
+                <div id="sportageCard" class="border border-slate-200 rounded-3xl p-6 transition-all duration-300 bg-white flex flex-col justify-between relative overflow-hidden">
+                    <div id="sportageRecommendsHeader" class="bg-blue-600 text-white text-center font-bold text-scale-xs py-1.5 px-4 absolute top-0 left-0 right-0 hidden tracking-wider uppercase">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> Opción ideal para sus prioridades
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-scale-xs font-bold px-2.5 py-1 bg-green-50 text-green-800 rounded-full">Tecnología Híbrida HEV</span>
+                        </div>
+                        <h4 class="font-extrabold text-scale-lg text-slate-900 mb-1">Kia Sportage</h4>
+                        <p class="text-scale-xs text-slate-500 font-semibold mb-4">X-Line Híbrida (HEV) 2026</p>
+                        
+                        <!-- Financial Info -->
+                        <div class="border-t border-slate-100 pt-4 mb-4">
+                            <div class="flex justify-between text-scale-sm mb-1.5"><span class="text-slate-500">Precio de Promo:</span> <span class="font-bold text-slate-800">$842,500 MXN</span></div>
+                            <div class="flex justify-between text-scale-sm mb-1.5"><span class="text-slate-500">Tasa Anual:</span> <span class="font-bold text-blue-600">9.90% (Promo HEV)</span></div>
+                            <div class="flex justify-between text-scale-sm"><span class="text-slate-500">Seguro Anual:</span> <span class="font-bold text-green-600">¡1er Año Gratis!</span></div>
+                        </div>
+
+                        <!-- Technical Specs Segment -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/50 mb-4">
+                            <h5 class="text-scale-xs font-extrabold text-slate-600 uppercase tracking-wider mb-2"><i class="fa-solid fa-gears mr-1"></i> Ficha Técnica Clave</h5>
+                            <ul class="space-y-1.5 text-scale-sm text-slate-700">
+                                <li class="flex justify-between"><span>Motor:</span> <strong class="text-slate-900">1.6T Híbrido Autoregenerativo</strong></li>
+                                <li class="flex justify-between"><span>Potencia:</span> <strong class="text-slate-900">226 caballos (hp)</strong></li>
+                                <li class="flex justify-between"><span>Tracción:</span> <strong class="text-slate-900">Delantera (FWD)</strong></li>
+                                <li class="flex justify-between"><span>Transmisión:</span> <strong class="text-slate-900">Automática 6 vel.</strong></li>
+                                <li class="flex justify-between"><span>Consumo Comb.:</span> <strong class="text-slate-900">20.1 km/L (combinado)</strong></li>
+                                <li class="flex justify-between"><span>Garantía:</span> <strong class="text-slate-900">7 años o 150,000 km</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-t-2 border-dashed border-slate-100 pt-4 mt-2">
+                        <div class="text-scale-xs text-slate-500 font-semibold mb-1">Pago Mensual (36 meses):</div>
+                        <div id="sportageMonthly" class="font-extrabold text-scale-2xl text-slate-950 mb-1">$11,830 MXN</div>
+                        <p class="text-scale-xs text-slate-400 leading-normal">Tasa preferencial Kia Finance. Incluye IVA de intereses.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-10">
+            <h3 class="font-bold text-scale-2xl text-slate-900 mb-6 text-center md:text-left">Paso 3: Análisis de Desempeño y Capacidad Operativa</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- AUDI Q5 ANALYSIS -->
+                <div class="bg-white border border-slate-200 p-6 rounded-3xl shadow-sm hover:border-slate-300 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-700">
+                                <i class="fa-solid fa-gauge-high text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-scale-lg text-slate-900">Audi Q5</h4>
+                                <span class="text-scale-xs text-slate-500 font-medium">Mayor potencia y dinámica de manejo</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-scale-sm text-slate-600 leading-relaxed mb-6">
+                            Es un vehículo de categoría premium con un chasis de gran rigidez torsional y suspensión sofisticada que filtra las irregularidades del camino para un confort prolongado.
+                        </p>
+
+                        <div class="space-y-4 mb-6 text-scale-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info text-blue-500 mt-1"></i>
+                                <p class="text-slate-700"><strong>Capacidad en Carretera:</strong> El motor 2.0 Turbo genera la aceleración más rápida y una respuesta inmediata a cualquier velocidad.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info text-blue-500 mt-1"></i>
+                                <p class="text-slate-700"><strong>Cajuela de 520 Litros:</strong> Distribución rectangular con ganchos de sujeción para evitar el deslizamiento de objetos en el equipaje.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1"></i>
+                                <p class="text-slate-600"><strong>Costo post-venta:</strong> El seguro obligatorio anual y el precio de las refacciones tras vencer la garantía básica son los más elevados.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openModal('audi')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-4 rounded-xl transition text-scale-sm">
+                        Ver especificaciones de seguridad y cajuela
+                    </button>
+                </div>
+
+                <!-- HYUNDAI TUCSON ANALYSIS -->
+                <div class="bg-white border border-slate-200 p-6 rounded-3xl shadow-sm hover:border-slate-300 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-green-50 flex items-center justify-center text-green-600">
+                                <i class="fa-solid fa-cube text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-scale-lg text-slate-900">Hyundai Tucson</h4>
+                                <span class="text-scale-xs text-slate-500 font-medium">Equilibrio tecnológico y volumétrico</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-scale-sm text-slate-600 leading-relaxed mb-6">
+                            La versión Híbrida 2026 integra pantallas integradas y la suite de seguridad activa para una conducción asistida de alta precisión.
+                        </p>
+
+                        <div class="space-y-4 mb-6 text-scale-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info text-blue-500 mt-1"></i>
+                                <p class="text-slate-700"><strong>Cajuela de 616 Litros:</strong> El espacio de carga más amplio del comparativo, diseñado para un fácil acceso y gran altura interior.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info text-blue-500 mt-1"></i>
+                                <p class="text-slate-700"><strong>Calificación de Choques:</strong> Avalada internacionalmente por laboratorios con estructura optimizada para proteger a los pasajeros.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1"></i>
+                                <p class="text-slate-600"><strong>Plazos de espera:</strong> La asignación de unidades de la versión Híbrida en México suele tener tiempos de espera variables en concesionarios.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openModal('tucson')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-4 rounded-xl transition text-scale-sm">
+                        Ver especificaciones de seguridad y cajuela
+                    </button>
+                </div>
+
+                <!-- KIA SPORTAGE ANALYSIS -->
+                <div class="bg-white border border-slate-200 p-6 rounded-3xl shadow-sm hover:border-slate-300 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-green-50 flex items-center justify-center text-green-600">
+                                <i class="fa-solid fa-shield text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-scale-lg text-slate-900">Kia Sportage</h4>
+                                <span class="text-scale-xs text-slate-500 font-medium">Cobertura extendida y valor de recompra</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-scale-sm text-slate-600 leading-relaxed mb-6">
+                            Utiliza la misma plataforma mecánica de motorización híbrida turbo que su contraparte de Hyundai, pero diferenciándose en las condiciones de garantía.
+                        </p>
+
+                        <div class="space-y-4 mb-6 text-scale-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info text-blue-500 mt-1"></i>
+                                <p class="text-slate-700"><strong>Garantía de 7 Años:</strong> Es el plazo de cobertura de tren motriz más amplio del mercado automotriz en México.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info text-blue-500 mt-1"></i>
+                                <p class="text-slate-700"><strong>Cajuela de 586 Litros:</strong> Excelente cubicación, permitiendo acomodar maletas apiladas sin obstruir la luneta trasera.</p>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1"></i>
+                                <p class="text-slate-600"><strong>Rines Deportivos:</strong> Rines de perfil ligeramente más bajo en la versión HEV, requiriendo mayor cuidado con baches en ciudad.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openModal('sportage')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-4 rounded-xl transition text-scale-sm">
+                        Ver especificaciones de seguridad y cajuela
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-slate-100 border border-slate-200 p-6 md:p-8 rounded-3xl shadow-sm mb-10 transition-colors">
+            <h3 class="font-bold text-scale-xl text-slate-900 mb-4"><i class="fa-solid fa-circle-info text-blue-600 mr-2"></i> Explicación de Conceptos Técnicos de Seguridad y Motores</h3>
+            <p class="text-scale-sm text-slate-600 mb-6 leading-relaxed">
+                A continuación, se describen de manera sencilla los sistemas de tecnología modernos que equipan estas unidades:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/50">
+                    <span class="inline-block bg-blue-100 text-blue-800 font-bold text-scale-xs px-2.5 py-1 rounded-md mb-2">Híbrido Autorregenerativo (HEV)</span>
+                    <p class="text-scale-sm text-slate-700 leading-relaxed">
+                        Es un sistema integrado por un motor de gasolina convencional que trabaja en conjunto con un motor eléctrico auto-recargable (no requiere cables para conectarse a un tomacorriente). El motor eléctrico asiste de manera autónoma en arranques y subidas pronunciadas para disminuir los consumos notablemente en ciudad.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/50">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-scale-xs px-2.5 py-1 rounded-md mb-2">Frenado Autónomo por Colisión Frontal</span>
+                    <p class="text-scale-sm text-slate-700 leading-relaxed">
+                        Sensores de radar frontales analizan constantemente el tráfico del frente del vehículo. Si el coche que va delante reduce la marcha rápidamente, o si detecta un peatón que invade el carril, el coche aplica presión total en el sistema de frenos para evitar o mitigar un impacto de forma automatizada.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/50">
+                    <span class="inline-block bg-purple-100 text-purple-800 font-bold text-scale-xs px-2.5 py-1 rounded-md mb-2">Hibridación Ligera (Mild-Hybrid / MHEV)</span>
+                    <p class="text-scale-sm text-slate-700 leading-relaxed">
+                        Un pequeño motor eléctrico auxiliar de 48 voltios asiste al motor principal durante las fases de encendido, aceleración inicial o detención en semáforos. A diferencia de un sistema HEV, este tipo de hibridación no puede desplazar el auto únicamente utilizando energía eléctrica, actuando solo como asistencia menor.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/50">
+                    <span class="inline-block bg-teal-100 text-teal-800 font-bold text-scale-xs px-2.5 py-1 rounded-md mb-2">Pruebas Globales de Resistencia a Choques</span>
+                    <p class="text-scale-sm text-slate-700 leading-relaxed">
+                        Organizaciones independientes como Latin NCAP o el IIHS adquieren de manera anónima los vehículos del mercado y ejecutan pruebas físicas controladas de impacto frontal, lateral y vuelco. Una calificación de cinco estrellas indica que la célula habitable del chasis soportó de manera íntegra y las bolsas de aire se desplegaron con efectividad óptima.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal details template -->
+    <div id="infoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-[100] hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative border border-slate-200 overflow-y-auto max-h-[90vh]">
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-700 w-10 h-10 rounded-full flex items-center justify-center transition" aria-label="Cerrar ventana">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div id="modalContent" class="space-y-6">
+                <!-- Dynamic Content Loaded by Javascript -->
+            </div>
+            
+            <div class="border-t border-slate-100 pt-6 mt-6 text-right">
+                <button onclick="closeModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition">
+                    Entendido, cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+                <div>
+                    <h4 class="text-white font-extrabold text-scale-lg mb-1">Información Transparente y Confiable</h4>
+                    <p class="text-scale-xs">Precios sugeridos vigentes y tasas indicativas vigentes en México para modelos 2026.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 text-scale-sm">
+                    <a href="https://www.audi.com.mx" target="_blank" class="hover:text-white transition">Audi México <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                    <span>•</span>
+                    <a href="https://www.hyundai.com.mx" target="_blank" class="hover:text-white transition">Hyundai México <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                    <span>•</span>
+                    <a href="https://www.kia.com" target="_blank" class="hover:text-white transition">Kia México <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-6 text-scale-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>© 2026 Asistente de Compra Familiar. Ninguna sugerencia sustituye a una prueba de manejo real.</p>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-universal-access text-sm"></i>
+                    <span>Diseñado con pautas de legibilidad y accesibilidad para adultos mayores.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Constants for the 3 vehicle models (based on Mexican 2026 market prices)
+        const AUDI_PRICE = 1239900;
+        const TUCSON_PRICE = 838900;
+        const SPORTAGE_PRICE = 842500;
+
+        // Interest rates & factor formulas
+        const AUDI_RATE = 0.1450 / 12 * 1.16; // 14.50% annual with 16% IVA on interest
+        const TUCSON_RATE = 0.1299 / 12 * 1.16; // 12.99% annual with 16% IVA on interest
+        const SPORTAGE_RATE = 0.0990 / 12 * 1.16; // 9.90% annual promo HEV with 16% IVA on interest
+
+        const AUDI_FACTOR = (AUDI_RATE * Math.pow(1 + AUDI_RATE, 36)) / (Math.pow(1 + AUDI_RATE, 36) - 1);
+        const TUCSON_FACTOR = (TUCSON_RATE * Math.pow(1 + TUCSON_RATE, 36)) / (Math.pow(1 + TUCSON_RATE, 36) - 1);
+        const SPORTAGE_FACTOR = (SPORTAGE_RATE * Math.pow(1 + SPORTAGE_RATE, 36)) / (Math.pow(1 + SPORTAGE_RATE, 36) - 1);
+
+        // Insurance and buffer additions for realistic numbers
+        const AUDI_BUFFER = 700;
+        const TUCSON_BUFFER = 650;
+        const SPORTAGE_BUFFER = 550;
+
+        // Base text size scaling state
+        let currentScale = 1.0;
+
+        // Initialize display and dynamic components on window load
+        window.onload = function() {
+            calculatePayments();
+            updateAffinities();
+        };
+
+        function changeFontSize(amount) {
+            currentScale += amount;
+            // Boundaries for visibility
+            if (currentScale < 0.8) currentScale = 0.8;
+            if (currentScale > 1.6) currentScale = 1.6;
+            
+            document.documentElement.style.setProperty('--base-text-scale', `${currentScale}rem`);
+        }
+
+        function resetFontSize() {
+            currentScale = 1.0;
+            document.documentElement.style.setProperty('--base-text-scale', '1rem');
+        }
+
+        // Helper to programmatically set the slider from outside buttons
+        function setEnganche(amount) {
+            const slider = document.getElementById('engancheSlider');
+            if (slider) {
+                slider.value = amount;
+                calculatePayments();
+            }
+        }
+
+        function calculatePayments() {
+            const sliderValue = parseInt(document.getElementById('engancheSlider').value);
+            
+            // Format slider value to MXN currency view
+            const formatter = new Intl.NumberFormat('es-MX', {
+                style: 'currency',
+                currency: 'MXN',
+                maximumFractionDigits: 0
+            });
+            
+            document.getElementById('engancheDisplay').innerText = formatter.format(sliderValue) + " MXN";
+
+            // Audi calculation
+            let audiNet = AUDI_PRICE - sliderValue;
+            let audiMonthlyVal = 0;
+            if (audiNet > 0) {
+                audiMonthlyVal = (audiNet * AUDI_FACTOR) + AUDI_BUFFER;
+            }
+            document.getElementById('audiMonthly').innerText = audiMonthlyVal > 0 ? formatter.format(Math.round(audiMonthlyVal)) + " MXN" : "$0 MXN";
+
+            // Tucson calculation
+            let tucsonNet = TUCSON_PRICE - sliderValue;
+            let tucsonMonthlyVal = 0;
+            if (tucsonNet > 0) {
+                tucsonMonthlyVal = (tucsonNet * TUCSON_FACTOR) + TUCSON_BUFFER;
+            }
+            document.getElementById('tucsonMonthly').innerText = tucsonMonthlyVal > 0 ? formatter.format(Math.round(tucsonMonthlyVal)) + " MXN" : "$0 MXN";
+
+            // Sportage calculation
+            let sportageNet = SPORTAGE_PRICE - sliderValue;
+            let sportageMonthlyVal = 0;
+            if (sportageNet > 0) {
+                sportageMonthlyVal = (sportageNet * SPORTAGE_FACTOR) + SPORTAGE_BUFFER;
+            }
+            document.getElementById('sportageMonthly').innerText = sportageMonthlyVal > 0 ? formatter.format(Math.round(sportageMonthlyVal)) + " MXN" : "$0 MXN";
+        }
+
+        function updateAffinities() {
+            const wantsStatus = document.getElementById('pref-status').checked;
+            const wantsCarretera = document.getElementById('pref-carretera').checked;
+            const wantsCajuela = document.getElementById('pref-cajuela').checked;
+            const wantsGas = document.getElementById('pref-gas').checked;
+            const wantsMantenimiento = document.getElementById('pref-mantenimiento').checked;
+            const wantsSeguridad = document.getElementById('pref-seguridad').checked;
+
+            // Score arrays for mapping
+            let audiScore = 0;
+            let tucsonScore = 0;
+            let sportageScore = 0;
+
+            let activePreferencesCount = 0;
+
+            if (wantsStatus) { audiScore += 3; activePreferencesCount++; }
+            if (wantsCarretera) { audiScore += 3; tucsonScore += 1.5; sportageScore += 1.5; activePreferencesCount++; }
+            if (wantsCajuela) { tucsonScore += 3; sportageScore += 2; audiScore += 1.5; activePreferencesCount++; }
+            if (wantsGas) { tucsonScore += 3; sportageScore += 3; activePreferencesCount++; }
+            if (wantsMantenimiento) { sportageScore += 3; tucsonScore += 2.5; audiScore -= 1; activePreferencesCount++; }
+            if (wantsSeguridad) { tucsonScore += 3; sportageScore += 3; audiScore += 2; activePreferencesCount++; }
+
+            // Dynamic Styling Reset
+            const cards = ['audi', 'tucson', 'sportage'];
+            cards.forEach(card => {
+                document.getElementById(`${card}Card`).classList.remove('recommended-card');
+                document.getElementById(`${card}RecommendsHeader`).classList.add('hidden');
+            });
+
+            // Turn on recommendation visual transformation only if at least one checkbox is marked
+            if (activePreferencesCount > 0) {
+                const maxScore = Math.max(audiScore, tucsonScore, sportageScore);
+                
+                if (audiScore === maxScore) {
+                    document.getElementById('audiCard').classList.add('recommended-card');
+                    document.getElementById('audiRecommendsHeader').classList.remove('hidden');
+                }
+                if (tucsonScore === maxScore) {
+                    document.getElementById('tucsonCard').classList.add('recommended-card');
+                    document.getElementById('tucsonRecommendsHeader').classList.remove('hidden');
+                }
+                if (sportageScore === maxScore) {
+                    document.getElementById('sportageCard').classList.add('recommended-card');
+                    document.getElementById('sportageRecommendsHeader').classList.remove('hidden');
+                }
+            }
+        }
+
+        const modalData = {
+            audi: {
+                title: "Especificaciones Técnicas: Audi Q5 2026",
+                cajuela: "<strong>Espacio de Cajuela:</strong> 520 Litros totales de carga. Distribución homogénea e ideal para empacar equipaje mediano de forma ordenada. Posee ganchos de carga adicionales integrados para asegurar objetos delicados.",
+                seguridad: "<strong>Seguridad y Resistencia:</strong> Certificación de 5 Estrellas Euro NCAP. Cuenta con un sistema avanzado de 6 bolsas de aire de doble etapa, sensores ultrasónicos de proximidad y detector activo de colisión posterior con cierre automático preventivo de cristales.",
+                extra: "<strong>Asistencias Activas:</strong> Alerta de cambio de carril asistido por radar trasero, asistencia activa de punto ciego y control dinámico electrónico de estabilidad quattro."
+            },
+            tucson: {
+                title: "Especificaciones Técnicas: Hyundai Tucson Limited Tech HEV 2026",
+                cajuela: "<strong>Espacio de Cajuela:</strong> 616 Litros totales de carga. Es el espacio volumétrico de maletero más grande dentro de esta comparativa. Cuenta con abatimiento de asientos rápido mediante palanca única para aumentar aún más la longitud de carga de equipajes extragrandes.",
+                seguridad: "<strong>Seguridad y Resistencia:</strong> Reconocida con la máxima evaluación de 5 Estrellas en impactos de colisión de Latin NCAP. Estructura modular construida con aleación de aceros avanzados de alta resistencia y 7 bolsas de aire integrales de fábrica.",
+                extra: "<strong>Asistencias Activas (SmartSense):</strong> Asistente de prevención de colisión frontal con freno de emergencia autónomo integral, incluyendo la detección automática en giros de cruceros."
+            },
+            sportage: {
+                title: "Especificaciones Técnicas: Kia Sportage X-Line HEV 2026",
+                cajuela: "<strong>Espacio de Cajuela:</strong> 586 Litros totales de carga. Cubicidad excelente y muy balanceada para transportar compras de supermercado grandes o maletas rígidas familiares al mismo tiempo.",
+                seguridad: "<strong>Seguridad y Resistencia:</strong> Calificada como 'Top Safety Pick+' por el prestigioso IIHS internacional. Incorpora un chasis rígido para impactos de torsión con protección perimetral contra intrusión de paneles laterales, complementado con bolsas de aire frontales y laterales de cortina.",
+                extra: "<strong>Asistencias Activas (Drive Wise):</strong> Monitor de punto ciego que proyecta video en tiempo real en la pantalla digital de instrumentos de conducción al encender las luces de giro."
+            }
+        };
+
+        function openModal(id) {
+            const data = modalData[id];
+            const contentDiv = document.getElementById('modalContent');
+            
+            contentDiv.innerHTML = `
+                <h3 id="modalTitle" class="font-extrabold text-scale-2xl text-slate-900 border-b border-slate-100 pb-3">${data.title}</h3>
+                <div class="space-y-4 text-scale-base text-slate-600 leading-relaxed">
+                    <p>${data.cajuela}</p>
+                    <p>${data.seguridad}</p>
+                    <p>${data.extra}</p>
+                </div>
+            `;
+            
+            document.getElementById('infoModal').classList.remove('hidden');
+            document.getElementById('infoModal').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
