@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYC 2026 — Planificador de Presupuesto</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+        }
+        /* Custom minimalist scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fafafa;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e5e5;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4d4d4;
+        }
+    </style>
+</head>
+<body class="text-neutral-900 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header Minimalista -->
+    <header class="border-b border-neutral-200 bg-white py-6 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-neutral-900">🗽 NYC Familiar 2026</h1>
+                <p class="text-xs text-neutral-500 mt-0.5">30 de Noviembre al 7 de Diciembre (7 noches)</p>
+            </div>
+            <div>
+                <span class="text-xs bg-neutral-100 text-neutral-600 px-2.5 py-1 rounded font-medium border border-neutral-200">
+                    4 Pasajeros — Solo MXN (2 Habitaciones)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 md:px-12 py-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Left Column: Selections (Flight, Hotels, NFL, Attractions) -->
+        <div class="lg:col-span-7 xl:col-span-8 space-y-8">
+            
+            <!-- Vuelo Seleccionado -->
+            <section class="bg-white rounded-lg border border-neutral-200 p-6">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-400 mb-4">✈️ Vuelo de Ida y Vuelta (Aeroméxico / Delta)</h2>
+                
+                <div class="space-y-3">
+                    <!-- Ida (Outbound) -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-md bg-neutral-50 border border-neutral-200">
+                        <div class="flex items-center gap-3">
+                            <div class="h-8 w-8 bg-neutral-900 text-white rounded flex items-center justify-center font-bold text-xs">IDA</div>
+                            <div>
+                                <div class="text-sm font-semibold text-neutral-800">8:45 a.m. – 2:45 p.m.</div>
+                                <div class="text-xs text-neutral-500">MEX – JFK • Directo • Duración: 5 h</div>
+                            </div>
+                        </div>
+                        <div class="text-[10px] text-neutral-400 italic sm:text-right">
+                            Captura: 4.26.50 p.m.
+                        </div>
+                    </div>
+
+                    <!-- Vuelta (Return) -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-md bg-neutral-50 border border-neutral-200">
+                        <div class="flex items-center gap-3">
+                            <div class="h-8 w-8 bg-neutral-900 text-white rounded flex items-center justify-center font-bold text-xs">REG</div>
+                            <div>
+                                <div class="text-sm font-semibold text-neutral-800">2:40 p.m. – 7:25 p.m.</div>
+                                <div class="text-xs text-neutral-500">JFK – MEX • Directo • Duración: 5 h 45 min</div>
+                            </div>
+                        </div>
+                        <div class="text-[10px] text-neutral-400 italic sm:text-right">
+                            Captura: 6.00.22 p.m.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Info -->
+                <div class="mt-4 pt-3 border-t border-neutral-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div class="text-xs text-neutral-500 font-medium">Tarifa total calculada por persona (ida y vuelta):</div>
+                    <div class="text-right">
+                        <div class="text-sm font-bold text-neutral-900">$11,097 MXN <span class="text-xs font-normal text-neutral-500">por persona</span></div>
+                        <div class="text-[11px] text-neutral-500 mt-0.5 font-medium">Total 4 Pasajeros: <span class="font-semibold text-neutral-900">$44,388 MXN</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hospedaje -->
+            <section class="bg-white rounded-lg border border-neutral-200 p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-400">🏨 Hospedaje Recomendado</h2>
+                        <p class="text-xs text-neutral-500 mt-0.5">Cotización basada en 2 habitaciones independientes (7 noches)</p>
+                    </div>
+                </div>
+
+                <!-- Three Zonal Hotel Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Long Island City -->
+                    <div id="hotel-lic" onclick="selectHotel('lic')" class="group relative flex flex-col justify-between p-5 rounded-lg border-2 border-neutral-900 bg-white cursor-pointer transition">
+                        <div>
+                            <span class="text-[9px] font-bold tracking-wider text-neutral-400 uppercase">La más inteligente</span>
+                            <h3 class="text-sm font-bold text-neutral-900 mt-1">🏙️ Long Island City</h3>
+                            <p class="text-[10px] text-neutral-400 mt-0.5">Queens (Court Sq - Elevador)</p>
+                            <p class="text-xs text-neutral-500 mt-3 leading-relaxed">
+                                A 3 paradas de Times Square. Estación equipada con elevadores funcionales para tus papás.
+                            </p>
+                        </div>
+                        <div class="border-t border-neutral-100 mt-4 pt-3">
+                            <span class="text-[10px] text-neutral-400 block">Total 7 noches (2 hab):</span>
+                            <span class="text-sm font-bold text-neutral-900" id="lic-price">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Midtown East -->
+                    <div id="hotel-midtown" onclick="selectHotel('midtown')" class="group relative flex flex-col justify-between p-5 rounded-lg border border-neutral-200 bg-white cursor-pointer hover:border-neutral-400 transition">
+                        <div>
+                            <span class="text-[9px] font-bold tracking-wider text-neutral-400 uppercase">En la Isla</span>
+                            <h3 class="text-sm font-bold text-neutral-900 mt-1">🏢 Midtown East</h3>
+                            <p class="text-[10px] text-neutral-400 mt-0.5">Manhattan (Grand Central)</p>
+                            <p class="text-xs text-neutral-500 mt-3 leading-relaxed">
+                                Totalmente plano y caminable hacia la Quinta Avenida y el Rockefeller Center.
+                            </p>
+                        </div>
+                        <div class="border-t border-neutral-100 mt-4 pt-3">
+                            <span class="text-[10px] text-neutral-400 block">Total 7 noches (2 hab):</span>
+                            <span class="text-sm font-bold text-neutral-900" id="midtown-price">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Downtown Brooklyn -->
+                    <div id="hotel-brooklyn" onclick="selectHotel('brooklyn')" class="group relative flex flex-col justify-between p-5 rounded-lg border border-neutral-200 bg-white cursor-pointer hover:border-neutral-400 transition">
+                        <div>
+                            <span class="text-[9px] font-bold tracking-wider text-neutral-400 uppercase">Conectado</span>
+                            <h3 class="text-sm font-bold text-neutral-900 mt-1">🌉 Downtown Brooklyn</h3>
+                            <p class="text-[10px] text-neutral-400 mt-0.5">Brooklyn (DeKalb Av)</p>
+                            <p class="text-xs text-neutral-500 mt-3 leading-relaxed">
+                                Acceso directo al sur de la isla y excelente oferta gastronómica local.
+                            </p>
+                        </div>
+                        <div class="border-t border-neutral-100 mt-4 pt-3">
+                            <span class="text-[10px] text-neutral-400 block">Total 7 noches (2 hab):</span>
+                            <span class="text-sm font-bold text-neutral-900" id="brooklyn-price">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Atracciones Turisticas -->
+            <section class="bg-white rounded-lg border border-neutral-200 p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-400">🎟️ Atracciones Turísticas</h2>
+                        <p class="text-xs text-neutral-500 mt-0.5">Selección accesible y en tendencia (Costo estimado por persona)</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Estatua -->
+                    <div class="p-4 rounded-md bg-neutral-50 border border-neutral-200 flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-neutral-900 text-[13px]">⛴️ Estatua de la Libertad</span>
+                            <p class="text-[11px] text-neutral-500 mt-0.5">Ferry oficial a la isla</p>
+                        </div>
+                        <span class="text-sm font-mono font-semibold">$444</span>
+                    </div>
+                    <!-- MoMA -->
+                    <div class="p-4 rounded-md bg-neutral-50 border border-neutral-200 flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-neutral-900 text-[13px]">🎨 Museo MoMA</span>
+                            <p class="text-[11px] text-neutral-500 mt-0.5">Colección permanente</p>
+                        </div>
+                        <span class="text-sm font-mono font-semibold">$522</span>
+                    </div>
+                    <!-- Summit (Trend) -->
+                    <div class="p-4 rounded-md bg-neutral-50 border border-neutral-200 flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-neutral-900 text-[13px]">🪞 SUMMIT Vanderbilt</span>
+                            <p class="text-[11px] text-neutral-500 mt-0.5">Mirador cerrado (Tendencia)</p>
+                        </div>
+                        <span class="text-sm font-mono font-semibold">$748</span>
+                    </div>
+                    <!-- Rockettes (Christmas) -->
+                    <div class="p-4 rounded-md bg-neutral-50 border border-neutral-200 flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-neutral-900 text-[13px]">🎄 Show Rockettes</span>
+                            <p class="text-[11px] text-neutral-500 mt-0.5">Radio City (Teatro sentados)</p>
+                        </div>
+                        <span class="text-sm font-mono font-semibold">$3,089</span>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-neutral-100 flex justify-between items-center">
+                    <span class="text-[11px] text-neutral-500 font-medium">Total por persona: <strong>$4,803 MXN</strong></span>
+                    <span class="text-sm text-neutral-900 font-bold">Total (4 pers): $19,212 MXN</span>
+                </div>
+            </section>
+
+            <!-- NFL Match Day -->
+            <section class="bg-white rounded-lg border border-neutral-200 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="space-y-1">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-400">🏈 NFL: Giants vs. 49ers</h2>
+                    <p class="text-xs text-neutral-500">MetLife Stadium • Domingo 6 de Diciembre, 2026</p>
+                    <div class="text-[11px] text-neutral-600">
+                        <span>Boleto: <strong>$5,220 MXN</strong> ($300 USD) c/u</span>
+                        <span class="mx-2">•</span>
+                        <span>Total 4 Boletos: <strong>$20,880 MXN</strong></span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: Sticky Summary Dashboard (Widened to col-span-5) -->
+        <div class="lg:col-span-5 xl:col-span-4">
+            <div class="bg-white border border-neutral-200 rounded-lg p-6 sticky top-8 space-y-6">
+                <div>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-neutral-400">📊 Resumen de Cotización</h2>
+                    <p class="text-[11px] text-neutral-500 mt-0.5">Valores promedio reales para 4 personas</p>
+                </div>
+
+                <!-- Interactive list of budget items -->
+                <div class="space-y-4 text-xs text-neutral-700 border-t border-b border-neutral-100 py-5">
+                    
+                    <!-- Flight Row -->
+                    <div id="row-flight" class="flex items-start gap-4 transition-opacity duration-200">
+                        <!-- iOS Toggle -->
+                        <label class="relative inline-flex items-center cursor-pointer mt-0.5 shrink-0">
+                            <input type="checkbox" id="toggle-flight" checked onchange="calculateAndRender()" class="sr-only peer">
+                            <div class="w-8 h-4 bg-neutral-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-neutral-900"></div>
+                        </label>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-medium text-[13px]">✈️ Vuelos Aero/Delta</span>
+                                <span class="font-semibold text-neutral-900 font-mono text-[13px]" id="summary-flight-price">$44,388</span>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-neutral-400">
+                                <span>Desglose por persona:</span>
+                                <span>4 x $11,097 MXN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hotel Row -->
+                    <div id="row-hotel" class="flex items-start gap-4 transition-opacity duration-200">
+                        <label class="relative inline-flex items-center cursor-pointer mt-0.5 shrink-0">
+                            <input type="checkbox" id="toggle-hotel" checked onchange="calculateAndRender()" class="sr-only peer">
+                            <div class="w-8 h-4 bg-neutral-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-neutral-900"></div>
+                        </label>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-medium text-[13px]" id="summary-hotel-title">🏨 Hospedaje (LIC)</span>
+                                <span class="font-semibold text-neutral-900 font-mono text-[13px]" id="summary-hotel-price">--</span>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-neutral-400">
+                                <span>Habitaciones:</span>
+                                <span>7 noches (2 Hab)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NYC Taxes Row -->
+                    <div id="row-taxes" class="flex items-start gap-4 transition-opacity duration-200">
+                        <label class="relative inline-flex items-center cursor-pointer mt-0.5 shrink-0">
+                            <input type="checkbox" id="toggle-taxes" checked onchange="calculateAndRender()" class="sr-only peer">
+                            <div class="w-8 h-4 bg-neutral-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-neutral-900"></div>
+                        </label>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-medium text-[13px]">💸 Impuestos NYC</span>
+                                <span class="font-semibold text-neutral-900 font-mono text-[13px]" id="summary-taxes">--</span>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-neutral-400">
+                                <span>14.75% + Ocupación</span>
+                                <span>Estándar de Ley</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attractions Row -->
+                    <div id="row-attractions" class="flex items-start gap-4 transition-opacity duration-200">
+                        <label class="relative inline-flex items-center cursor-pointer mt-0.5 shrink-0">
+                            <input type="checkbox" id="toggle-attractions" checked onchange="calculateAndRender()" class="sr-only peer">
+                            <div class="w-8 h-4 bg-neutral-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-neutral-900"></div>
+                        </label>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-medium text-[13px]">🎟️ 4 Atracciones</span>
+                                <span class="font-semibold text-neutral-900 font-mono text-[13px]" id="summary-attractions-price">--</span>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-neutral-400">
+                                <span class="truncate pr-2">Ferry, MoMA, SUMMIT, Rockettes</span>
+                                <span>4 x $4,803</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NFL Experience Row -->
+                    <div id="row-nfl" class="flex items-start gap-4 transition-opacity duration-200">
+                        <label class="relative inline-flex items-center cursor-pointer mt-0.5 shrink-0">
+                            <input type="checkbox" id="toggle-nfl" checked onchange="calculateAndRender()" class="sr-only peer">
+                            <div class="w-8 h-4 bg-neutral-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-neutral-900"></div>
+                        </label>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-medium text-[13px]">🏈 Juego NFL MetLife</span>
+                                <span class="font-semibold text-neutral-900 font-mono text-[13px]" id="summary-nfl-price">--</span>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-neutral-400">
+                                <span>Desglose entrada:</span>
+                                <span>4 x $5,220 MXN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Food & Transport allowance Row -->
+                    <div id="row-food" class="flex items-start gap-4 transition-opacity duration-200">
+                        <label class="relative inline-flex items-center cursor-pointer mt-0.5 shrink-0">
+                            <input type="checkbox" id="toggle-food" checked onchange="calculateAndRender()" class="sr-only peer">
+                            <div class="w-8 h-4 bg-neutral-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-neutral-900"></div>
+                        </label>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex justify-between">
+                                <span class="font-medium text-[13px]">🍔 Alimentos + Transporte</span>
+                                <span class="font-semibold text-neutral-900 font-mono text-[13px]" id="summary-food">--</span>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-neutral-400">
+                                <span>Comida + Metro + Uber</span>
+                                <span>$1,730 MXN prom/día</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grand Total -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-baseline">
+                        <span class="text-[13px] font-semibold text-neutral-400">💰 Presupuesto Estimado:</span>
+                        <span class="text-2xl font-bold text-neutral-950 font-mono" id="total-grand">--</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs bg-neutral-50 border border-neutral-100 p-3 rounded">
+                        <span class="text-neutral-500">👥 Por persona (todo incluido):</span>
+                        <span class="font-semibold text-neutral-900 font-mono" id="total-per-person">--</span>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button onclick="copyBudgetSummary()" class="w-full bg-neutral-950 text-white font-medium py-3 rounded text-xs hover:bg-neutral-800 transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                    </svg>
+                    Copiar Resumen de Gastos
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer minimalista -->
+    <footer class="border-t border-neutral-200 bg-white py-6 mt-4 text-center text-[11px] text-neutral-400">
+        NYC 2026 • Planificador de Presupuesto Familiar • Todo cotizado en MXN
+    </footer>
+
+    <!-- Simple Toast Notification -->
+    <div id="toast-notif" class="fixed bottom-6 right-6 bg-neutral-900 text-white px-4 py-3 rounded shadow-lg opacity-0 translate-y-6 transition duration-300 pointer-events-none flex items-center gap-2">
+        <span>✔️</span>
+        <span class="text-xs font-medium">Copiado correctamente al portapapeles</span>
+    </div>
+
+    <script>
+        // State variables
+        let state = {
+            flightPricePerPerson: 11097,
+            flightPriceTotal: 44388, // 11097 * 4
+            hotelOption: 'lic',      // lic, midtown, brooklyn
+            
+            // Hardcoded pricing averages directly in MXN (Locked to 2 rooms)
+            hotelPrices: {
+                lic: 80000,      // Total for 7 nights, 2 rooms
+                midtown: 150000, // Total for 7 nights, 2 rooms
+                brooklyn: 80000  // Total for 7 nights, 2 rooms
+            },
+            nflTicketPricePerPerson: 5220, // max 300 USD converted (~ $5,220 MXN)
+            nflTicketPriceTotal: 20880,   // 5220 * 4
+            attractionsTotal: 19212,      // 4803 * 4 (Statue, MoMA, Summit, Rockettes at $177.50 USD)
+            perDiemPrice: 1730            // per person/day (food comfortable + transport)
+        };
+
+        // Window load initialization
+        window.onload = function() {
+            calculateAndRender();
+        };
+
+        // Set selected hotel zone
+        function selectHotel(hotelKey) {
+            state.hotelOption = hotelKey;
+
+            const hotels = ['lic', 'midtown', 'brooklyn'];
+            hotels.forEach(key => {
+                const card = document.getElementById(`hotel-${key}`);
+                if (key === hotelKey) {
+                    card.className = "group relative flex flex-col justify-between p-5 rounded-lg border-2 border-neutral-900 bg-white cursor-pointer transition";
+                } else {
+                    card.className = "group relative flex flex-col justify-between p-5 rounded-lg border border-neutral-200 bg-white cursor-pointer hover:border-neutral-400 transition";
+                }
+            });
+
+            calculateAndRender();
+        }
+
+        // Formatter helper
+        function formatMXN(value) {
+            return `$${Math.round(value).toLocaleString('es-MX')} MXN`;
+        }
+
+        // Core calculation function
+        function calculateAndRender() {
+            // Update individual hotel pricing cards
+            document.getElementById('lic-price').innerText = formatMXN(state.hotelPrices.lic);
+            document.getElementById('midtown-price').innerText = formatMXN(state.hotelPrices.midtown);
+            document.getElementById('brooklyn-price').innerText = formatMXN(state.hotelPrices.brooklyn);
+
+            // Get toggles state
+            const isFlightChecked = document.getElementById('toggle-flight').checked;
+            const isHotelChecked = document.getElementById('toggle-hotel').checked;
+            const isTaxesChecked = document.getElementById('toggle-taxes').checked;
+            const isAttractionsChecked = document.getElementById('toggle-attractions').checked;
+            const isNFLChecked = document.getElementById('toggle-nfl').checked;
+            const isFoodChecked = document.getElementById('toggle-food').checked;
+
+            // Apply opacity and line-through based on checked state
+            toggleVisualRowState('row-flight', isFlightChecked, 'summary-flight-price');
+            toggleVisualRowState('row-hotel', isHotelChecked, 'summary-hotel-price');
+            toggleVisualRowState('row-taxes', isTaxesChecked, 'summary-taxes');
+            toggleVisualRowState('row-attractions', isAttractionsChecked, 'summary-attractions-price');
+            toggleVisualRowState('row-nfl', isNFLChecked, 'summary-nfl-price');
+            toggleVisualRowState('row-food', isFoodChecked, 'summary-food');
+
+            // Fetch active hotel selection
+            const hotelBaseTotal = state.hotelPrices[state.hotelOption];
+
+            // Calculate taxes (14.75% + NYC occupancy fee of $60 MXN/room/night approx)
+            const percentageTax = hotelBaseTotal * 0.1475;
+            const flatFeeTax = 60 * 7 * 2; // 7 nights * 2 rooms
+            const taxesTotal = percentageTax + flatFeeTax;
+
+            // NFL & Attractions Pricing
+            const nflTotal = state.nflTicketPriceTotal;
+            const attractionsTotal = state.attractionsTotal;
+
+            // Food & Commute Per Diem (4 people, 7 days, $1730 per person per day)
+            const foodTotal = 4 * 7 * state.perDiemPrice;
+
+            // Update UI Sidebar Details
+            const hotelLabel = state.hotelOption === 'lic' ? 'LIC' : state.hotelOption === 'midtown' ? 'Midtown East' : 'Brooklyn';
+            
+            document.getElementById('summary-hotel-title').innerText = `🏨 Hospedaje (${hotelLabel})`;
+            document.getElementById('summary-hotel-price').innerText = formatMXN(hotelBaseTotal);
+            document.getElementById('summary-taxes').innerText = formatMXN(taxesTotal);
+            document.getElementById('summary-attractions-price').innerText = formatMXN(attractionsTotal);
+            document.getElementById('summary-nfl-price').innerText = formatMXN(nflTotal);
+            document.getElementById('summary-food').innerText = formatMXN(foodTotal);
+
+            // Calculate running grand total based strictly on active toggles
+            let grandTotal = 0;
+            if (isFlightChecked) grandTotal += state.flightPriceTotal;
+            if (isHotelChecked) grandTotal += hotelBaseTotal;
+            if (isTaxesChecked) grandTotal += taxesTotal;
+            if (isAttractionsChecked) grandTotal += attractionsTotal;
+            if (isNFLChecked) grandTotal += nflTotal;
+            if (isFoodChecked) grandTotal += foodTotal;
+
+            const perPersonTotal = grandTotal / 4;
+
+            // Render Totals
+            document.getElementById('total-grand').innerText = formatMXN(grandTotal);
+            document.getElementById('total-per-person').innerText = `${formatMXN(perPersonTotal)} c/u`;
+        }
+
+        // Apply styles to crossed out rows
+        function toggleVisualRowState(rowId, isChecked, priceSpanId) {
+            const rowElement = document.getElementById(rowId);
+            const priceElement = document.getElementById(priceSpanId);
+            if (isChecked) {
+                rowElement.classList.remove('opacity-40');
+                if (priceElement) priceElement.classList.remove('line-through', 'text-neutral-400');
+            } else {
+                rowElement.classList.add('opacity-40');
+                if (priceElement) priceElement.classList.add('line-through', 'text-neutral-400');
+            }
+        }
+
+        // Copy summary text dynamically based only on active selections
+        function copyBudgetSummary() {
+            const isFlightChecked = document.getElementById('toggle-flight').checked;
+            const isHotelChecked = document.getElementById('toggle-hotel').checked;
+            const isTaxesChecked = document.getElementById('toggle-taxes').checked;
+            const isAttractionsChecked = document.getElementById('toggle-attractions').checked;
+            const isNFLChecked = document.getElementById('toggle-nfl').checked;
+            const isFoodChecked = document.getElementById('toggle-food').checked;
+
+            const hotelLabel = state.hotelOption === 'lic' ? 'Long Island City' : state.hotelOption === 'midtown' ? 'Midtown East' : 'DT Brooklyn';
+            const hotelBaseTotal = state.hotelPrices[state.hotelOption];
+            const percentageTax = hotelBaseTotal * 0.1475;
+            const flatFeeTax = 60 * 7 * 2;
+            const taxesTotal = percentageTax + flatFeeTax;
+            const foodTotal = 4 * 7 * state.perDiemPrice;
+
+            let textToCopy = `--- PRESUPUESTO NYC 2026 (4 VIAJEROS) ---\n`;
+            textToCopy += `Fechas: 30 Nov - 7 Dic (7 noches)\n`;
+            textToCopy += `Habitaciones: 2 Habitaciones Estándar\n\n`;
+
+            if (isFlightChecked) {
+                textToCopy += `1. ✈️ VUELOS (Aeroméxico / Delta):\n`;
+                textToCopy += `   - IDA (MEX-JFK): 8:45 a.m. – 2:45 p.m. (5h, Directo)\n`;
+                textToCopy += `   - REGRESO (JFK-MEX): 2:40 p.m. – 7:25 p.m. (5h 45m, Directo)\n`;
+                textToCopy += `   - Desglose por persona: ${formatMXN(state.flightPricePerPerson)} MXN\n`;
+                textToCopy += `   - Total (4 personas): ${formatMXN(state.flightPriceTotal)} MXN\n\n`;
+            }
+
+            if (isHotelChecked) {
+                textToCopy += `2. 🏨 HOSPEDAJE (Promedio real de mercado):\n`;
+                textToCopy += `   - Zona elegida: ${hotelLabel}\n`;
+                textToCopy += `   - Costo Base (2 Hab): ${formatMXN(hotelBaseTotal)}\n\n`;
+            }
+
+            if (isTaxesChecked) {
+                textToCopy += `3. 💸 IMPUESTOS HOTELEROS NYC:\n`;
+                textToCopy += `   - Costo: ${formatMXN(taxesTotal)} (14.75% + Tarifa de ocupación)\n\n`;
+            }
+
+            if (isAttractionsChecked) {
+                textToCopy += `4. 🎟️ ATRACCIONES Y EXPERIENCIAS:\n`;
+                textToCopy += `   - Paquete 4 atracciones: $4,803 MXN por persona (Estatua, MoMA, SUMMIT, Rockettes)\n`;
+                textToCopy += `   - Total (4 personas): ${formatMXN(state.attractionsTotal)} MXN\n\n`;
+            }
+
+            if (isNFLChecked) {
+                const index = isAttractionsChecked ? 5 : 4;
+                textToCopy += `${index}. 🏈 JUEGO NFL (MetLife Stadium):\n`;
+                textToCopy += `   - Desglose por entrada: ${formatMXN(state.nflTicketPricePerPerson)} MXN ($300 USD)\n`;
+                textToCopy += `   - Total (4 personas): ${formatMXN(state.nflTicketPriceTotal)} MXN\n\n`;
+            }
+
+            if (isFoodChecked) {
+                const count = [isFlightChecked, isHotelChecked, isTaxesChecked, isAttractionsChecked, isNFLChecked].filter(Boolean).length;
+                textToCopy += `${count + 1}. 🍔 ALIMENTOS Y TRANSPORTE:\n`;
+                textToCopy += `   - Total: ${formatMXN(foodTotal)} (Comida sentados, Metro Card y fondo de Uber)\n\n`;
+            }
+
+            const grandTotalStr = document.getElementById('total-grand').innerText;
+            const perPersonStr = document.getElementById('total-per-person').innerText;
+
+            textToCopy += `----------------------------------------\n`;
+            textToCopy += `💰 TOTAL ESTIMADO DEL VIAJE: ${grandTotalStr}\n`;
+            textToCopy += `👥 PRESUPUESTO POR PERSONA: ${perPersonStr}`;
+
+            const textarea = document.createElement("textarea");
+            textarea.value = textToCopy;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+
+            // Display minimal toast notification
+            const toast = document.getElementById('toast-notif');
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(24px)';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
